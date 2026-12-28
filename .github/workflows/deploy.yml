@@ -55,8 +55,8 @@ jobs:
       group: vercel-production
       cancel-in-progress: false
     env:
-      VERCEL_ORG_ID: team_TJykx4eeUkyWauU37QVrKeXv # jfkz0
-      VERCEL_PROJECT_ID: prj_sjilDSU7ewSVikiMyI267aatzq8e # cutthecheese-games
+      VERCEL_ORG_ID: team_eIQVHUju8c0GNmn0E4cOzVSL # recoders
+      VERCEL_PROJECT_ID: prj_Dcf4OhDNzfrCZQGrvOrXdL7tEJuO # cutthecheese-games
       VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
     steps:
       - uses: actions/checkout@v4
