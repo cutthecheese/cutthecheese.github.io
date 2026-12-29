@@ -63,7 +63,7 @@ export const projects: Project[] = [
     description:
       'Draw a creature, and an AI works out its skeleton and teaches it to walk, roll or wriggle. Then physics decides whether it makes it across. Eleven puzzle levels full of axes, hammers and floating logs, plus a level designer.',
     links: [
-      { label: 'Draw a creature', href: 'https://draw-me-a-river.vercel.app', primary: true },
+      { label: 'Draw a creature', href: 'https://draw-me-a-river.cutthecheese.games', primary: true },
       { label: 'itch.io', href: 'https://yetanothermike.itch.io/draw-me-a-river' },
     ],
     icon: 8,

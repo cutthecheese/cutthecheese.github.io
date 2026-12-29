@@ -6,8 +6,8 @@ name: Deploy to Vercel
 # Only one pull request may be open at a time. A second one fails the "One open PR" check and is never
 # deployed. Dependabot's pull requests don't count towards that and are not deployed either.
 #
-# The only secret is VERCEL_TOKEN: a project token, scoped to the cutthecheese-games project alone
-# (Vercel → Account Settings → Tokens → scope: project). The team and project IDs below are not secret.
+# The only secret is VERCEL_TOKEN: a token of the Vercel account (Account Settings → Tokens). It can reach every
+# project there, so the team and project IDs below decide what gets deployed. They are not secret.
 on:
   push:
     branches: [main]
@@ -66,7 +66,6 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      # Project-scoped tokens need a recent CLI.
       - run: npm i -g vercel@latest
 
       - name: Deploy
@@ -75,7 +74,7 @@ jobs:
           PR: ${{ github.event.pull_request.number }}
         run: |
           if [ -z "$VERCEL_TOKEN" ]; then
-            echo "::error::The VERCEL_TOKEN secret is not set. Add a project token for cutthecheese-games."
+            echo "::error::The VERCEL_TOKEN secret is not set. Add a token of the recoders Vercel account."
             exit 1
           fi
           url=$(vercel deploy --prod --yes --token="$VERCEL_TOKEN")
