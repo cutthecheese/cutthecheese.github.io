@@ -57,7 +57,6 @@ jobs:
     env:
       VERCEL_ORG_ID: team_eIQVHUju8c0GNmn0E4cOzVSL # recoders
       VERCEL_PROJECT_ID: prj_Dcf4OhDNzfrCZQGrvOrXdL7tEJuO # cutthecheese-games
-      VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -70,6 +69,8 @@ jobs:
 
       - name: Deploy
         env:
+          # Only this step sees the token: it opens the whole Vercel account.
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
           SHA: ${{ github.event.pull_request.head.sha || github.sha }}
           PR: ${{ github.event.pull_request.number }}
         run: |
