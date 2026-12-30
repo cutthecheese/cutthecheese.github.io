@@ -6,8 +6,8 @@ name: Deploy to Vercel
 # Only one pull request may be open at a time. A second one fails the "One open PR" check and is never
 # deployed. Dependabot's pull requests don't count towards that and are not deployed either.
 #
-# The only secret is VERCEL_TOKEN: a project token, scoped to the cutthecheese-games project alone
-# (Vercel → Account Settings → Tokens → scope: project). The team and project IDs below are not secret.
+# The only secret is VERCEL_TOKEN: a token of the Vercel account (Account Settings → Tokens). It can reach every
+# project there, so the team and project IDs below decide what gets deployed. They are not secret.
 on:
   push:
     branches: [main]
@@ -55,9 +55,8 @@ jobs:
       group: vercel-production
       cancel-in-progress: false
     env:
-      VERCEL_ORG_ID: team_TJykx4eeUkyWauU37QVrKeXv # jfkz0
-      VERCEL_PROJECT_ID: prj_sjilDSU7ewSVikiMyI267aatzq8e # cutthecheese-games
-      VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+      VERCEL_ORG_ID: team_eIQVHUju8c0GNmn0E4cOzVSL # recoders
+      VERCEL_PROJECT_ID: prj_Dcf4OhDNzfrCZQGrvOrXdL7tEJuO # cutthecheese-games
     steps:
       - uses: actions/checkout@v4
         with:
@@ -66,16 +65,17 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      # Project-scoped tokens need a recent CLI.
       - run: npm i -g vercel@latest
 
       - name: Deploy
         env:
+          # Only this step sees the token: it opens the whole Vercel account.
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
           SHA: ${{ github.event.pull_request.head.sha || github.sha }}
           PR: ${{ github.event.pull_request.number }}
         run: |
           if [ -z "$VERCEL_TOKEN" ]; then
-            echo "::error::The VERCEL_TOKEN secret is not set. Add a project token for cutthecheese-games."
+            echo "::error::The VERCEL_TOKEN secret is not set. Add a token of the recoders Vercel account."
             exit 1
           fi
           url=$(vercel deploy --prod --yes --token="$VERCEL_TOKEN")
